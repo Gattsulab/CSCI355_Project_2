@@ -1,8 +1,8 @@
 # Scatter Mind
 
 Scatter Mind is an AI scheduling assistant. You write your tasks for the day the way they actually
-exist in your head — a loose, unordered dump of to-dos, sometimes with rough times attached and
-sometimes with none — and Scatter Mind uses Google's Gemini API to turn that into a realistic,
+exist in your head a loose, unordered dump of to-dos, sometimes with rough times attached and
+sometimes with none and Scatter Mind uses Google's Gemini API to turn that into a realistic,
 time-blocked schedule that you can then edit, check off, or delete.
 
 Built for Project 2: AI Full Stack Web App.
@@ -57,7 +57,6 @@ Built for Project 2: AI Full Stack Web App.
 scatter-mind/
 ├── server.js              # Express app entry point (sessions, static files, routes, DB init)
 ├── package.json
-├── .env.example            # Template for required environment variables
 ├── db/
 │   ├── schema.sql           # Full SQL schema (users, plans, schedule_items, session store)
 │   ├── pool.js               # PostgreSQL connection pool
@@ -165,27 +164,6 @@ The server applies `db/schema.sql` automatically on startup, so there's no separ
 step — just make sure `DATABASE_URL` points at a database the app user can create tables in.
 
 Visit `http://localhost:3000`.
-
----
-
-## Deploying on Render (no credit card required for the free tier)
-
-1. Push this repository to GitHub.
-2. In Render, **New + → PostgreSQL**. Create a free instance and copy its **Internal Database
-   URL** once it's provisioned.
-3. In Render, **New + → Web Service**, and connect your GitHub repo.
-   - **Build command**: `npm install`
-   - **Start command**: `npm start`
-4. Under the web service's **Environment** tab, add:
-   - `DATABASE_URL` → the Internal Database URL from step 2
-   - `SESSION_SECRET` → any long random string
-   - `GEMINI_API_KEY` → your free Gemini API key
-   - `NODE_ENV` → `production`
-5. Deploy. Render will build, run `db/schema.sql` automatically on first boot, and give you a
-   public `https://your-app.onrender.com` URL.
-
-Note: on Render's free tier, the web service spins down after inactivity, so the first request
-after a period of idleness can take up to ~30-60 seconds to respond while it wakes back up.
 
 ---
 

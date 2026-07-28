@@ -1,8 +1,8 @@
 # Scatter Mind
 
 Scatter Mind is an AI scheduling assistant. You write your tasks for the day the way they actually
-exist in your head — a loose, unordered dump of to-dos, sometimes with rough times attached and
-sometimes with none — and Scatter Mind uses Google's Gemini API to turn that into a realistic,
+exist in your head a loose, unordered dump of to-dos, sometimes with rough times attached and
+sometimes with none and Scatter Mind uses Google's Gemini API to turn that into a realistic,
 time-blocked schedule that you can then edit, check off, or delete.
 
 Built for Project 2: AI Full Stack Web App.
@@ -57,7 +57,6 @@ Built for Project 2: AI Full Stack Web App.
 scatter-mind/
 ├── server.js              # Express app entry point (sessions, static files, routes, DB init)
 ├── package.json
-├── .env.example            # Template for required environment variables
 ├── db/
 │   ├── schema.sql           # Full SQL schema (users, plans, schedule_items, session store)
 │   ├── pool.js               # PostgreSQL connection pool

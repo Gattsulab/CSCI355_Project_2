@@ -1,0 +1,63 @@
+<!-- ============================================================================
+     public/signin.html — sign-in page
+     Same pattern as signup.html: form posts to /api/auth/signin through
+     the shared initAuthForm() helper in public/js/auth.js.
+     ============================================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — Scatter Mind</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a href="/" class="brand">Scatter <span>Mind</span></a>
+    <div class="nav-links">
+      <a href="/signup.html">Sign up</a>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to see your plans.</p>
+
+    <div class="form-msg" id="formMsg"></div>
+
+    <form id="signinForm" novalidate>
+      <div class="field">
+        <label for="identifier">Username or email</label>
+        <input id="identifier" name="identifier" type="text" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Sign in</button>
+    </form>
+
+    <div class="auth-switch">Need an account? <a href="/signup.html">Sign up</a></div>
+  </div>
+</div>
+
+<script src="/js/auth.js"></script>
+<script>
+  initAuthForm({
+    formId: 'signinForm',
+    msgId: 'formMsg',
+    submitBtnId: 'submitBtn',
+    endpoint: '/api/auth/signin',
+    buildPayload: (fd) => ({
+      identifier: fd.get('identifier').trim(),
+      password: fd.get('password')
+    }),
+    onSuccess: () => { window.location.href = '/dashboard.html'; }
+  });
+</script>
+</body>
+</html>

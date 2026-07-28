@@ -1,0 +1,90 @@
+<!-- ============================================================================
+     public/dashboard.html — the main app page (protected)
+     Not actually protected at the HTTP level (it's a static file, anyone
+     can request it) — protection happens client-side in dashboard.js,
+     which calls /api/auth/me on load and redirects to /signin.html if
+     there's no valid session. All real security is enforced server-side
+     by requireAuth on the /api/plans routes regardless.
+
+     Layout: left column = new-plan form + plan list.
+             right column = the selected plan's rendered schedule.
+     ============================================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your plans — Scatter Mind</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a href="/" class="brand">Scatter <span>Mind</span></a>
+    <div class="nav-links">
+      <!-- Filled in by dashboard.js after confirming the session -->
+      <span id="usernameLabel" style="font-family: var(--mono); font-size: 0.85rem;"></span>
+      <button id="signOutBtn" class="btn btn-ghost" style="padding:9px 16px;">Sign out</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="dash-header">
+    <div class="greeting" id="dateLabel"></div>
+    <h1>What's on your plate?</h1>
+  </div>
+
+  <div class="dash-layout">
+
+    <!-- Left column: create a new plan, and browse existing ones -->
+    <div style="display:flex; flex-direction:column; gap:24px;">
+
+      <!-- New plan form — the raw text here is what gets sent to Gemini -->
+      <div class="panel">
+        <h2>New plan</h2>
+        <p class="hint">Describe your tasks in plain language. Include times if you have them.</p>
+        <div class="form-msg" id="newPlanMsg"></div>
+        <form id="newPlanForm">
+          <div class="field">
+            <label for="planTitle">Title (optional)</label>
+            <input id="planTitle" type="text" maxlength="120" placeholder="e.g. Thursday">
+          </div>
+          <div class="field">
+            <label for="rawInput">Your tasks</label>
+            <textarea id="rawInput" required placeholder="Gym in the morning, finish the lab report before 3pm, call mom around 6, grocery run whenever"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="generateBtn">Generate schedule</button>
+        </form>
+      </div>
+
+      <!-- Plan list — populated by loadPlans() in dashboard.js -->
+      <div class="panel">
+        <h2>Your plans</h2>
+        <p class="hint">Click a plan to view its schedule.</p>
+        <ul class="plan-list" id="planList"></ul>
+        <p class="empty-note" id="noPlansNote" style="display:none;">No plans yet — create one on the left.</p>
+      </div>
+    </div>
+
+    <!-- Right column: the currently-selected plan's schedule, rendered by
+         renderSchedule() in dashboard.js -->
+    <div class="panel" id="scheduleWrap">
+      <div id="scheduleHeader" style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 18px;">
+        <div>
+          <h2 id="scheduleTitle">Select a plan</h2>
+        </div>
+        <button class="btn btn-danger" id="deletePlanBtn" style="display:none;">Delete plan</button>
+      </div>
+      <div id="scheduleBody">
+        <div class="schedule-empty">Your schedule will show up here once you generate or select a plan.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

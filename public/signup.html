@@ -1,0 +1,76 @@
+<!-- ============================================================================
+     public/signup.html — account creation page
+     Form posts to /api/auth/signup via public/js/auth.js's initAuthForm()
+     helper; on success the server has already created a session, so we
+     just redirect straight to the dashboard.
+     ============================================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — Scatter Mind</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a href="/" class="brand">Scatter <span>Mind</span></a>
+    <div class="nav-links">
+      <a href="/signin.html">Sign in</a>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Create your account</h1>
+    <p class="sub">Takes about fifteen seconds.</p>
+
+    <!-- Populated by auth.js on error/success; hidden until then -->
+    <div class="form-msg" id="formMsg"></div>
+
+    <!-- novalidate: we rely on our own JS validation + the server's, not
+         the browser's default popup bubbles, so the error styling stays
+         consistent with the rest of the app -->
+    <form id="signupForm" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="50">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Sign up</button>
+    </form>
+
+    <div class="auth-switch">Already have an account? <a href="/signin.html">Sign in</a></div>
+  </div>
+</div>
+
+<script src="/js/auth.js"></script>
+<script>
+  // Wire this specific form up to the shared auth helper: tell it which
+  // endpoint to hit, how to build the JSON body from the form fields, and
+  // what to do once the server confirms success.
+  initAuthForm({
+    formId: 'signupForm',
+    msgId: 'formMsg',
+    submitBtnId: 'submitBtn',
+    endpoint: '/api/auth/signup',
+    buildPayload: (fd) => ({
+      username: fd.get('username').trim(),
+      email: fd.get('email').trim(),
+      password: fd.get('password')
+    }),
+    onSuccess: () => { window.location.href = '/dashboard.html'; }
+  });
+</script>
+</body>
+</html>

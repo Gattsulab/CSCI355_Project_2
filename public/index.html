@@ -1,0 +1,96 @@
+<!-- ============================================================================
+     public/index.html — the public landing page (no login required)
+     Sections: nav bar, hero (headline + CTAs + decorative tempo bar),
+     3-feature row, footer.
+     ============================================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scatter Mind — turn a loose task list into a day</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- Nav: same brand + link pattern reused across all 4 pages -->
+<nav class="nav">
+  <div class="container">
+    <a href="/" class="brand">Scatter <span>Mind</span></a>
+    <div class="nav-links">
+      <a href="/signin.html">Sign in</a>
+      <a href="/signup.html" class="btn btn-primary" style="padding:9px 18px;">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero: headline, subtext, sign-up/sign-in CTAs, and a decorative
+     hour-by-hour "tempo bar" built by the script at the bottom -->
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">AI scheduling assistant</span>
+    <h1>Scatter your thoughts.<br>Get a <em>clear</em> day back.</h1>
+    <p class="lede">
+      Write your to-dos the way they actually live in your head — messy, out of order, half-timed.
+      Scatter Mind reads them and hands back a realistic, time-blocked schedule you can adjust, check off, and keep.
+    </p>
+    <div class="hero-actions">
+      <a href="/signup.html" class="btn btn-primary">Create your first plan</a>
+      <a href="/signin.html" class="btn btn-ghost">I already have an account</a>
+    </div>
+
+    <div class="tempo-bar" aria-hidden="true" id="tempoBar"></div>
+    <div class="tempo-labels">
+      <span>6am</span><span>9am</span><span>12pm</span><span>3pm</span><span>6pm</span><span>9pm</span>
+    </div>
+  </div>
+</section>
+
+<!-- Feature row: 3 short pitches explaining how the app works. Note the
+     outer <section> and inner <div class="container features"> use
+     DIFFERENT classes on purpose — see style.css .features-section vs
+     .features for why (keeping them separate is what keeps this row
+     centered on the page instead of squeezed to one side). -->
+<section class="features-section">
+  <div class="container features">
+    <div class="feature">
+      <span class="num">01</span>
+      <h3>Write it like a note to yourself</h3>
+      <p>No forms, no fields. "Gym, then finish the lab report, call mom around 6" is a valid plan.</p>
+    </div>
+    <div class="feature">
+      <span class="num">02</span>
+      <h3>Gemini finds the shape of your day</h3>
+      <p>Tasks get placed into sensible time blocks with priority and buffers, not just a bullet list.</p>
+    </div>
+    <div class="feature">
+      <span class="num">03</span>
+      <h3>Edit, check off, keep what works</h3>
+      <p>Every block is yours to move, rename, or delete. Your plans are saved to your account.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">Scatter Mind — a student project.</div>
+</footer>
+
+<script>
+  // Purely decorative: renders 24 vertical bars (one per hour, 6am-ish
+  // spread), with a handful randomly "lit" amber/teal to visually suggest
+  // a day that already has tasks placed on it. No data behind this — it's
+  // just styling to reinforce the "turning loose time into a schedule" idea.
+  const bar = document.getElementById('tempoBar');
+  const litAmber = new Set([9, 10, 13, 14, 15, 19]);
+  const litTeal = new Set([7, 17, 20]);
+  for (let i = 0; i < 24; i++) {
+    const tick = document.createElement('span');
+    let h = 14 + Math.round(Math.sin(i / 3) * 10 + 14);
+    tick.style.height = h + 'px';
+    if (litAmber.has(i)) { tick.classList.add('lit'); tick.style.height = (h + 22) + 'px'; }
+    else if (litTeal.has(i)) { tick.classList.add('tealit'); tick.style.height = (h + 14) + 'px'; }
+    bar.appendChild(tick);
+  }
+</script>
+</body>
+</html>

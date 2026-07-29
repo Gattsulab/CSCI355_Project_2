@@ -1,21 +1,25 @@
+/* ============================================================================
+   public/css/style.css — the design system for all 4 pages
+   Sections: design tokens, base/reset, nav, buttons, hero, features,
+   auth pages, dashboard (plan list + schedule rendering), footer.
+   ============================================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 /* ---------- Design tokens ---------- */
 :root {
-  /* Color: an evening study-desk palette. Deep ink so the amber "tempo"
-     accent reads like a lit lamp against a dark room. */
   --ink:        #1C1E26;
   --ink-raised: #242733;
   --paper:      #EDEAE3;
-  --paper-soft: #C9C6BC;  /* primary body copy — higher contrast than paper-dim */
-  --paper-dim:  #A9A79E;  /* secondary/meta text only: timestamps, hints, labels */
+  --paper-soft: #C9C6BC;
+  --paper-dim:  #A9A79E;
   --brass:      #C9A227;
-  --brass-text: #E3BB3E;  /* brighter variant, used only where brass is TEXT on a dark bg — keeps contrast strong */
+  --brass-text: #E3BB3E;
   --brass-dim:  #8A7328;
   --teal:       #3E6B64;
   --rust:       #C4634A;
   --line:       #363A47;
+  --btn-text:   #14151A;
 
   --display: 'Newsreader', serif;
   --body: 'IBM Plex Sans', sans-serif;
@@ -25,9 +29,7 @@
   --max-width: 1080px;
 }
 
-/* ---------- Base/reset ---------- */
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -48,12 +50,9 @@ h1, h2, h3 {
 }
 
 a { color: inherit; }
-
 p { color: var(--paper-soft); max-width: 65ch; }
-
 ::selection { background: var(--brass); color: var(--ink); }
 
-/* Visible keyboard focus everywhere */
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: 2px solid var(--brass);
   outline-offset: 2px;
@@ -63,13 +62,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
-.container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 24px;
-}
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
 
-/* ---------- Nav ---------- */
 .nav {
   border-bottom: 1px solid var(--line);
   position: sticky;
@@ -78,29 +72,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   backdrop-filter: blur(6px);
   z-index: 10;
 }
-.nav .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 64px;
-}
-.brand {
-  font-family: var(--display);
-  font-style: italic;
-  font-size: 1.4rem;
-  text-decoration: none;
-  color: var(--paper);
-}
+.nav .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { font-family: var(--display); font-style: italic; font-size: 1.4rem; text-decoration: none; color: var(--paper); }
 .brand span { color: var(--brass-text); }
 .nav-links { display: flex; align-items: center; gap: 20px; }
-.nav-links a {
-  text-decoration: none;
-  color: var(--paper-soft);
-  font-size: 0.92rem;
-}
+.nav-links a { text-decoration: none; color: var(--paper-soft); font-size: 0.92rem; }
 .nav-links a:hover { color: var(--paper); }
 
-/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -117,8 +95,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
 }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--brass); color: var(--ink); }
-.btn-primary:hover { background: #DDB63A; }
+.btn-primary { background: var(--brass); color: var(--btn-text); }
+.btn-primary:hover { background: #DDB63A; color: var(--btn-text); }
 .btn-ghost { background: transparent; color: var(--paper); border-color: var(--line); }
 .btn-ghost:hover { border-color: var(--paper-dim); }
 .btn-danger { background: transparent; color: var(--rust); border-color: var(--rust); }
@@ -132,10 +110,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   border-color: var(--line);
 }
 
-/* ---------- Hero (landing page signature: the tempo line) ---------- */
-.hero {
-  padding: 96px 0 64px;
-}
+.hero { padding: 96px 0 64px; }
 .hero .eyebrow {
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -145,21 +120,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   display: block;
   margin-bottom: 18px;
 }
-.hero h1 {
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  max-width: 14ch;
-}
+.hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 14ch; }
 .hero h1 em { color: var(--brass-text); font-style: italic; }
-.hero .lede {
-  max-width: 52ch;
-  font-size: 1.1rem;
-  margin: 20px 0 36px;
-}
+.hero .lede { max-width: 52ch; font-size: 1.1rem; margin: 20px 0 36px; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
-/* The tempo bar: a day's hours rendered as tick marks, some "lit" amber
-   to suggest tasks already placed on the timeline. Purely decorative,
-   but grounded in the subject (turning loose time into a schedule). */
 .tempo-bar {
   margin-top: 72px;
   display: flex;
@@ -169,11 +134,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   border-bottom: 1px solid var(--line);
   padding-bottom: 12px;
 }
-.tempo-bar span {
-  flex: 1;
-  background: var(--line);
-  border-radius: 2px 2px 0 0;
-}
+.tempo-bar span { flex: 1; background: var(--line); border-radius: 2px 2px 0 0; }
 .tempo-bar span.lit { background: var(--brass); }
 .tempo-bar span.tealit { background: var(--teal); }
 .tempo-labels {
@@ -185,10 +146,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   margin-top: 8px;
 }
 
-/* ---------- Feature rows ---------- */
-.features-section {
-  border-top: 1px solid var(--line);
-}
+.features-section { border-top: 1px solid var(--line); }
 .features {
   padding: 48px 0 96px;
   display: grid;
@@ -196,13 +154,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   gap: 32px;
   text-align: center;
 }
-.feature .num {
-  font-family: var(--mono);
-  color: var(--brass-dim);
-  font-size: 0.85rem;
-  display: block;
-  margin-bottom: 10px;
-}
+.feature .num { font-family: var(--mono); color: var(--brass-dim); font-size: 0.85rem; display: block; margin-bottom: 10px; }
 .feature h3 { font-size: 1.15rem; margin-bottom: 8px; }
 .feature p { font-size: 0.95rem; margin: 0 auto; max-width: 34ch; }
 
@@ -210,7 +162,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .features { grid-template-columns: 1fr; }
 }
 
-/* ---------- Auth pages ---------- */
 .auth-wrap {
   min-height: calc(100vh - 64px);
   display: flex;
@@ -230,13 +181,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .auth-card .sub { margin-bottom: 28px; font-size: 0.98rem; }
 
 .field { margin-bottom: 18px; }
-.field label {
-  display: block;
-  font-size: 0.82rem;
-  color: var(--paper-dim);
-  margin-bottom: 6px;
-  font-family: var(--mono);
-}
+.field label { display: block; font-size: 0.82rem; color: var(--paper-dim); margin-bottom: 6px; font-family: var(--mono); }
 .field input, .field textarea, .field select {
   width: 100%;
   background: var(--ink);
@@ -247,18 +192,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   font-family: var(--body);
   font-size: 0.96rem;
 }
-.field input:focus, .field textarea:focus, .field select:focus {
-  border-color: var(--brass);
-}
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--brass); }
 .field textarea { resize: vertical; min-height: 96px; }
 
-.form-msg {
-  font-size: 0.88rem;
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  margin-bottom: 18px;
-  display: none;
-}
+.form-msg { font-size: 0.88rem; padding: 10px 12px; border-radius: var(--radius); margin-bottom: 18px; display: none; }
 .form-msg.error { display: block; background: rgba(196, 99, 74, 0.12); color: #E29585; border: 1px solid rgba(196,99,74,0.4); }
 .form-msg.success { display: block; background: rgba(62,107,100,0.18); color: #8FC4B9; border: 1px solid rgba(62,107,100,0.5); }
 
@@ -266,63 +203,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .auth-switch a { color: var(--brass-text); text-decoration: none; }
 .auth-switch a:hover { text-decoration: underline; }
 
-/* ---------- Dashboard (protected main page) ----------
-   Subsections below: header/greeting, two-column layout, generic .panel
-   card, plan list (left column), schedule rendering (right column —
-   day groups, item rows, priority tags), small icon buttons, and the
-   loading spinner used during AI generation. */
-.dash-header {
-  padding: 40px 0 24px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 32px;
-}
+.dash-header { padding: 40px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
 .dash-header .greeting { font-size: 0.9rem; color: var(--paper-dim); margin-bottom: 4px; font-family: var(--mono); }
-.dash-layout {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 40px;
-  padding-bottom: 80px;
-  align-items: start;
-}
+.dash-layout { display: grid; grid-template-columns: 340px 1fr; gap: 40px; padding-bottom: 80px; align-items: start; }
 @media (max-width: 860px) {
   .dash-layout { grid-template-columns: 1fr; }
 }
 
-.panel {
-  background: var(--ink-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 26px;
-}
+.panel { background: var(--ink-raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
 .panel h2 { font-size: 1.15rem; margin-bottom: 4px; }
 .panel .hint { font-size: 0.9rem; margin-bottom: 18px; }
 
-/* Left column: clickable list of the user's saved plans, populated by
-   loadPlans() in dashboard.js. .active marks the currently-selected one. */
 .plan-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.plan-list li {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  cursor: pointer;
-  transition: border-color 0.12s ease;
-}
+.plan-list li { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; transition: border-color 0.12s ease; }
 .plan-list li:hover { border-color: var(--brass-dim); }
 .plan-list li.active { border-color: var(--brass); background: rgba(201,162,39,0.06); }
 .plan-list .plan-title { font-size: 0.95rem; margin-bottom: 2px; }
 .plan-list .plan-date { font-family: var(--mono); font-size: 0.72rem; color: var(--paper-dim); }
 .empty-note { font-size: 0.88rem; color: var(--paper-dim); }
 
-.schedule-empty {
-  border: 1px dashed var(--line);
-  border-radius: var(--radius);
-  padding: 48px 24px;
-  text-align: center;
-  color: var(--paper-dim);
-}
+.schedule-empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 48px 24px; text-align: center; color: var(--paper-dim); }
 
-/* Right column: one .schedule-day block per day_label group, rendered by
-   renderSchedule() in dashboard.js */
 .schedule-day { margin-bottom: 30px; }
 .schedule-day h3 {
   font-family: var(--mono);
@@ -333,16 +234,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   margin-bottom: 14px;
 }
 
-/* One row per schedule item: time | task+notes | action buttons.
-   .item-main.done applies the strikethrough when is_done is true. */
-.item-row {
-  display: grid;
-  grid-template-columns: 100px 1fr auto;
-  gap: 16px;
-  align-items: start;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
+.timeline {
+  position: relative;
+  height: 44px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
 }
+.timeline-track { position: relative; height: 28px; }
+.timeline-block {
+  position: absolute;
+  top: 0;
+  height: 28px;
+  border-radius: 3px;
+  cursor: default;
+  opacity: 0.85;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.timeline-block:hover { opacity: 1; transform: translateY(-2px); }
+.timeline-block.priority-high-bg { background: var(--rust); }
+.timeline-block.priority-medium-bg { background: var(--brass); }
+.timeline-block.priority-low-bg { background: var(--teal); }
+.timeline-block.done-bg { background: var(--line) !important; opacity: 0.6; }
+.timeline-labels { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.68rem; color: var(--paper-dim); padding-top: 6px; }
+
+.item-row { display: grid; grid-template-columns: 100px 1fr auto; gap: 16px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
 .item-row:first-child { border-top: none; }
 .item-time { font-family: var(--mono); font-size: 0.85rem; color: var(--paper-dim); padding-top: 2px; }
 .item-main.done .item-task { text-decoration: line-through; color: var(--paper-dim); }
@@ -350,7 +265,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .item-notes { font-size: 0.9rem; color: var(--paper-dim); margin: 0; }
 .item-actions { display: flex; gap: 8px; align-items: center; }
 
-/* Small colored pill next to each task showing its priority */
 .priority-tag {
   font-family: var(--mono);
   font-size: 0.68rem;
@@ -365,7 +279,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .priority-medium { color: var(--brass-text); border-color: var(--brass-dim); }
 .priority-low { color: var(--teal); border-color: var(--teal); }
 
-/* Small square buttons used for the done/edit/delete actions on each item */
 .icon-btn {
   background: transparent;
   border: 1px solid var(--line);
@@ -382,21 +295,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .icon-btn:hover { color: var(--paper); border-color: var(--paper-dim); }
 
-/* Loading spinner shown inside buttons while waiting on a fetch (e.g. AI
-   schedule generation, which can take a few seconds) */
 .spinner {
   display: inline-block;
   width: 16px; height: 16px;
-  border: 2px solid rgba(28,30,38,0.3);
-  border-top-color: var(--ink);
+  border: 2px solid rgba(20,21,26,0.3);
+  border-top-color: var(--btn-text);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-footer {
-  border-top: 1px solid var(--line);
-  padding: 28px 0;
-  font-size: 0.82rem;
-  color: var(--paper-dim);
-}
+footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 0.82rem; color: var(--paper-dim); }

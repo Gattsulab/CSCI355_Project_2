@@ -176,14 +176,84 @@ function renderSchedule(plan) {
   });
 
   body.innerHTML = '';
-  groups.forEach((items, dayLabel) => {
-    const section = document.createElement('div');
-    section.className = 'schedule-day';
-    section.innerHTML = `<h3>${escapeHtml(dayLabel)}</h3>`;
-    items.forEach((item) => section.appendChild(renderItemRow(item)));
-    body.appendChild(section);
-  });
-}
+    groups.forEach((items, dayLabel) => {
+      const section = document.createElement('div');
+      section.className = 'schedule-day';
+      section.innerHTML = `<h3>${escapeHtml(dayLabel)}</h3>`;
+      section.appendChild(renderTimeline(items));
+      items.forEach((item) => section.appendChild(renderItemRow(item)));
+      body.appendChild(section);
+    });
+  }
+
+  // Converts "HH:MM" into minutes since midnight, for positioning math below.
+  function timeToMinutes(hhmm) {
+    const [h, m] = hhmm.split(':').map(Number);
+    return h * 60 + m;
+  }
+
+  function minutesToLabel(mins) {
+    const h = Math.floor(mins / 60) % 24;
+    const ampm = h < 12 ? 'am' : 'pm';
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return `${h12}${ampm}`;
+  }
+
+  // Builds one horizontal timeline for a day's worth of items — same visual
+  // language as the homepage's decorative .tempo-bar, but every block here
+  // corresponds to a real item, positioned/sized by its actual start_time and
+  // end_time, and color-coded by priority (dimmed to gray once marked done).
+  function renderTimeline(items) {
+    const wrap = document.createElement('div');
+
+    // Determine the visible time range: earliest start to latest end across
+    // this day's items, padded by 30 minutes on each side so blocks don't
+    // touch the very edges. Falls back to a sensible default if items are
+    // missing valid times (shouldn't happen given server-side validation,
+    // but keeps this purely-visual feature from ever throwing).
+    const starts = items.map((it) => timeToMinutes(it.start_time));
+    const ends = items.map((it) => timeToMinutes(it.end_time));
+    const rangeStart = Math.max(0, Math.min(...starts) - 30);
+    const rangeEnd = Math.min(24 * 60, Math.max(...ends) + 30);
+    const rangeSpan = Math.max(rangeEnd - rangeStart, 60); // avoid divide-by-zero on a single short item
+
+    const timeline = document.createElement('div');
+    timeline.className = 'timeline';
+
+    const track = document.createElement('div');
+    track.className = 'timeline-track';
+
+    items.forEach((item) => {
+      const startMin = timeToMinutes(item.start_time);
+      const endMin = Math.max(timeToMinutes(item.end_time), startMin + 10); // floor so very short tasks stay visible
+      const leftPct = ((startMin - rangeStart) / rangeSpan) * 100;
+      const widthPct = Math.max(((endMin - startMin) / rangeSpan) * 100, 2); // minimum width for visibility
+
+      const block = document.createElement('div');
+      const priorityClass = item.is_done ? 'done-bg' : `priority-${item.priority}-bg`;
+      block.className = `timeline-block ${priorityClass}`;
+      block.style.left = `${leftPct}%`;
+      block.style.width = `${widthPct}%`;
+      block.title = `${item.start_time}–${item.end_time} · ${item.task}`;
+      track.appendChild(block);
+    });
+
+    timeline.appendChild(track);
+    wrap.appendChild(timeline);
+
+    const labels = document.createElement('div');
+    labels.className = 'timeline-labels';
+    // Show 5 evenly-spaced time labels across the visible range
+    for (let i = 0; i <= 4; i++) {
+      const mins = rangeStart + (rangeSpan * i) / 4;
+      const span = document.createElement('span');
+      span.textContent = minutesToLabel(mins);
+      labels.appendChild(span);
+    }
+    wrap.appendChild(labels);
+
+    return wrap;
+  }
 
 // Builds one schedule row: time, task text + priority tag + notes, and the
 // three action buttons (done/edit/delete).

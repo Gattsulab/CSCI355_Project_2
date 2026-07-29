@@ -147,7 +147,7 @@ All routes are prefixed with `/api`. All `/api/plans*` routes require an active 
 from [Google AI Studio](https://aistudio.google.com/app/apikey).
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Gattsulab/CSCI355_Project_2
 cd scatter-mind
 npm install
 
